@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Miha.Book - Thư Viện Điện Tử Cá Nhân</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Mammoth.js for reading .docx Word files in the browser -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+            serif: ['"Lora"', 'Georgia', 'serif'],
+          },
+          colors: {
+            miha: {
+              bg: '#E8EEF5',
+              navy: '#2D3F6B',
+              navyHover: '#1E2D50',
+              search: '#E2E8F0',
+              text: '#1E293B',
+              muted: '#64748B',
+            }
+          },
+          boxShadow: {
+            card: '0 4px 16px rgba(15, 23, 42, 0.08)',
+            cardHover: '0 10px 24px rgba(45, 63, 107, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar & iOS safe-area support */
+    html, body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #E8EEF5;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Smooth custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Reader themes */
+    .reader-theme-light {
+      background-color: #FFFFFF;
+      color: #1E293B;
+    }
+    .reader-theme-sepia {
+      background-color: #FBF5E9;
+      color: #3D2E1E;
+    }
+    .reader-theme-dark {
+      background-color: #161B26;
+      color: #E2E8F0;
+    }
+
+    /* Toast animation */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 6px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+
+  <!-- ==================== DESKTOP LEFT SIDEBAR ==================== -->
+  <aside class="hidden md:flex md:flex-col w-[225px] shrink-0 bg-white border-r border-slate-100 fixed top-0 left-0 bottom-0 z-30">
+    <!-- Brand Logo -->
+    <div class="h-20 flex items-center px-6 gap-2.5 cursor-pointer" onclick="navigateTo('home')">
+      <!-- Logo MTT (ưu tiên file logo mtt.png, fallback SVG sắc nét đúng thiết kế MTT) -->
+      <div class="h-9 flex items-center shrink-0">
+        <img
+          src="logo mtt.png"
+          alt="Logo MTT"
+          class="h-8 w-auto object-contain"
+          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+        />
+        <svg class="hidden h-8 w-auto text-black" viewBox="0 0 140 90" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Logo MTT">
+          <path d="M20 0H80V18H60V90H40V18H20V90H0V18L20 0Z"/>
+          <path d="M80 18H100V72H120L102 90H80V18Z"/>
+          <path d="M120 18H140L120 38V18Z"/>
+        </svg>
+      </div>
+      <span class="text-[19px] font-extrabold tracking-tight text-miha-navy">Miha.Book</span>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 px-4 pt-6 space-y-2" id="desktop-nav">
+      <button onclick="navigateTo('home')" data-nav="home" class="nav-item w-full flex items-center gap-4 px-4 py-3 rounded-xl text-[15px] font-semibold transition-all">
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z"/>
+          <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z"/>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button onclick="navigateTo('library')" data-nav="library" class="nav-item w-full flex items-center gap-4 px-4 py-3 rounded-xl text-[15px] font-semibold transition-all">
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.25 4.533A9.707 9.707 0 006 3a9.735 9.735 0 00-3.25.555.75.75 0 00-.5.707v14.25a.75.75 0 001 .707A8.237 8.237 0 016 18.75c1.995 0 3.823.707 5.25 1.886V4.533zM12.75 20.636A8.214 8.214 0 0118 18.75c.966 0 1.89.166 2.75.47a.75.75 0 001-.708V4.262a.75.75 0 00-.5-.707A9.735 9.735 0 0018 3a9.707 9.707 0 00-5.25 1.533v16.103z"/>
+        </svg>
+        <span>Thư Viện</span>
+      </button>
+
+      <button onclick="navigateTo('reading')" data-nav="reading" class="nav-item w-full flex items-center gap-4 px-4 py-3 rounded-xl text-[15px] font-semibold transition-all">
+        <!-- Planet / Orbit icon matching mockup -->
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5" fill="currentColor"/>
+          <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/>
+        </svg>
+        <span>Đang đọc</span>
+      </button>
+
+      <button onclick="navigateTo('favorites')" data-nav="favorites" class="nav-item w-full flex items-center gap-4 px-4 py-3 rounded-xl text-[15px] font-semibold transition-all">
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z"/>
+        </svg>
+        <span>Yêu Thích</span>
+      </button>
+    </nav>
+
+    <!-- Sidebar Divider & Add Book CTA -->
+    <div class="p-4 border-t border-slate-100">
+      <button onclick="openStoryModal()" class="w-full flex items-center justify-center gap-2 bg-miha-navy hover:bg-miha-navyHover text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition-all active:scale-[0.98]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+        </svg>
+        <span>Đăng truyện</span>
+      </button>
+      <p id="sync-status-desktop" class="text-[11px] text-center text-slate-400 mt-3 flex items-center justify-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+        <span>Đang kết nối thư viện...</span>
+      </p>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN WRAPPER ==================== -->
+  <div class="flex-1 flex flex-col md:ml-[225px] min-h-screen">
+
+    <!-- ==================== TOP HEADER (Desktop & Mobile) ==================== -->
+    <header class="bg-white sticky top-0 z-20 border-b border-slate-100/80">
+      <!-- Desktop Header -->
+      <div class="hidden md:flex items-center justify-between h-20 px-8 gap-6">
+        <!-- Search Bar -->
+        <div class="relative w-full max-w-md">
+          <svg class="w-5 h-5 text-miha-navy/70 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.25 5.25a7.5 7.5 0 0011.4 11.4z"/>
+          </svg>
+          <input
+            type="text"
+            id="search-input-desktop"
+            oninput="handleSearch(this.value)"
+            placeholder="Tìm kiếm tên sách, truyện..."
+            class="w-full bg-miha-search/80 hover:bg-miha-search focus:bg-white focus:ring-2 focus:ring-miha-navy/20 text-sm text-slate-800 placeholder-slate-500 pl-11 pr-9 py-2.5 rounded-xl outline-none transition-all"
+          />
+          <button id="clear-search-desktop" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-4">
+          <button onclick="openStoryModal()" class="flex items-center gap-1.5 bg-miha-navy/10 hover:bg-miha-navy hover:text-white text-miha-navy font-semibold text-sm px-4 py-2.5 rounded-xl transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+            <span>Đăng truyện</span>
+          </button>
+          <!-- User Profile Icon (matching mockup) -->
+          <button onclick="showToast('Thư viện cá nhân Miha.Book')" title="Tài khoản cá nhân" class="w-10 h-10 rounded-full flex items-center justify-center text-miha-navy hover:bg-slate-100 transition-colors">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" clip-rule="evenodd"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Header (optimized for iPhone 11 Pro Max / iPhone 12) -->
+      <div class="flex md:hidden flex-col px-4 pt-3 pb-3 gap-2.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('home')">
+            <div class="h-7 flex items-center shrink-0">
+              <img
+                src="logo mtt.png"
+                alt="Logo MTT"
+                class="h-7 w-auto object-contain"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <svg class="hidden h-7 w-auto text-black" viewBox="0 0 140 90" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-label="Logo MTT">
+                <path d="M20 0H80V18H60V90H40V18H20V90H0V18L20 0Z"/>
+                <path d="M80 18H100V72H120L102 90H80V18Z"/>
+                <path d="M120 18H140L120 38V18Z"/>
+              </svg>
+            </div>
+            <span class="text-lg font-extrabold tracking-tight text-miha-navy">Miha.Book</span>
+          </div>
+          <button onclick="openStoryModal()" class="flex items-center gap-1 bg-miha-navy text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm active:scale-95 transition-transform">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+            <span>Thêm</span>
+          </button>
+        </div>
+        <!-- Mobile Full-Width Search -->
+        <div class="relative w-full">
+          <svg class="w-4 h-4 text-miha-navy/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.25 5.25a7.5 7.5 0 0011.4 11.4z"/>
+          </svg>
+          <input
+            type="text"
+            id="search-input-mobile"
+            oninput="handleSearch(this.value)"
+            placeholder="Tìm kiếm tên sách, truyện..."
+            class="w-full bg-miha-search/85 focus:bg-white focus:ring-2 focus:ring-miha-navy/20 text-sm text-slate-800 placeholder-slate-500 pl-10 pr-9 py-2 rounded-xl outline-none transition-all"
+          />
+          <button id="clear-search-mobile" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 p-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA (#E8EEF5 outer + white rounded card) ==================== -->
+    <main class="flex-1 bg-miha-bg p-3.5 sm:p-6 md:p-8 pb-24 md:pb-8">
+      <div class="flex flex-col gap-5 lg:gap-6">
+
+        <!-- Top Card: Couple Photo & Intro Card (Visible ONLY on Home tab, placed above Recommended) -->
+        <section id="home-intro-card" class="w-full bg-white rounded-[20px] p-4 sm:p-6 shadow-sm border border-slate-100/80">
+          <div class="flex flex-col md:flex-row items-center gap-5 md:gap-7">
+            <!-- Cropped Couple Photo Frame -->
+            <div class="w-full md:w-[280px] lg:w-[320px] shrink-0 aspect-[4/3] rounded-2xl overflow-hidden bg-miha-bg shadow-xs relative">
+              <img
+                src="34E2A326-C45F-4250-AA16-6AE63CAD092A_1_105_c.jpeg"
+                alt="Mtt và Mỹ Hoa"
+                class="w-full h-full object-cover object-[center_35%] transition-transform duration-500 hover:scale-[1.03]"
+                onerror="this.src='https://placehold.co/600x450/E8EEF5/2D3F6B?text=Mtt+%E2%9D%A4%EF%B8%8F+M%E1%BB%B9+Hoa';"
+              />
+            </div>
+
+            <!-- Warm Intro Message -->
+            <div class="flex-1 px-1 pb-1">
+              <div class="flex items-center gap-2 mb-2.5">
+                <span class="w-1.5 h-5 rounded-full bg-miha-navy inline-block"></span>
+                <h2 class="text-base sm:text-lg font-bold text-miha-navy tracking-tight">Góc nhỏ dành cho Mỹ Hoa</h2>
+              </div>
+              <p class="text-[13.5px] sm:text-[15px] text-slate-600 leading-relaxed text-justify">
+                Web này được dựng nên nhờ cảm hứng đọc truyện cho Mỹ Hoa ru Mỹ Hoa ngủ khi vào đêm tối. Khi Mtt truy cập các trang web trên Internet có nhiều quảng cáo và bộ lọc không đúng ý của Mtt. Nên Mtt quyết định lập ra một không gian riêng nhỏ này để tự lưu trữ những mẩu chuyện nhỏ để đọc cho Mỹ Hoa yêu nghe. Chúc em có những giấc ngủ ngon và mơ về anh. Anh yêu em thật nhiều.
+                <span class="inline-block text-base align-middle ml-0.5" aria-label="Trái tim đỏ">❤️</span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Primary White Card (Books Grid) -->
+        <div class="w-full min-w-0 bg-white rounded-[20px] p-4 sm:p-6 md:p-8 min-h-[calc(100vh-140px)] shadow-sm">
+          <!-- Section Header & Count -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h1 id="section-title" class="text-xl sm:text-2xl font-extrabold text-miha-navy tracking-tight">Recommended</h1>
+              <p id="section-subtitle" class="hidden text-xs sm:text-sm text-slate-500 mt-0.5"></p>
+            </div>
+            <span id="book-count-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-miha-bg text-miha-navy">0 truyện</span>
+          </div>
+
+          <!-- Library Category Filter Pills (Visible ONLY on Library tab) -->
+          <div id="library-filters" class="hidden flex-wrap items-center gap-2 mb-6">
+            <button onclick="setCategoryFilter('all')" data-cat="all" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">Tất cả</button>
+            <button onclick="setCategoryFilter('Chuyện cổ tích cho Hoa')" data-cat="Chuyện cổ tích cho Hoa" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">Chuyện cổ tích cho Hoa</button>
+            <button onclick="setCategoryFilter('Tìm hiểu khám phá')" data-cat="Tìm hiểu khám phá" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">Tìm hiểu khám phá</button>
+            <button onclick="setCategoryFilter('Khám phá văn học')" data-cat="Khám phá văn học" class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">Khám phá văn học</button>
+          </div>
+
+          <!-- Loading Skeleton -->
+          <div id="loading-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+            <div class="bg-slate-50 rounded-2xl p-3 animate-pulse">
+              <div class="aspect-square rounded-xl bg-slate-200 mb-3"></div>
+              <div class="h-4 bg-slate-200 rounded w-3/4 mx-auto"></div>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-3 animate-pulse">
+              <div class="aspect-square rounded-xl bg-slate-200 mb-3"></div>
+              <div class="h-4 bg-slate-200 rounded w-2/3 mx-auto"></div>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-3 animate-pulse hidden sm:block">
+              <div class="aspect-square rounded-xl bg-slate-200 mb-3"></div>
+              <div class="h-4 bg-slate-200 rounded w-3/4 mx-auto"></div>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-3 animate-pulse hidden lg:block">
+              <div class="aspect-square rounded-xl bg-slate-200 mb-3"></div>
+              <div class="h-4 bg-slate-200 rounded w-1/2 mx-auto"></div>
+            </div>
+          </div>
+
+          <!-- Books Grid -->
+          <div id="books-grid" class="hidden grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+            <!-- Book cards rendered dynamically -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="hidden flex-col items-center justify-center text-center py-16 px-4">
+            <div class="w-16 h-16 rounded-2xl bg-miha-bg flex items-center justify-center text-miha-navy mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+              </svg>
+            </div>
+            <h3 id="empty-title" class="text-base font-bold text-slate-800">Chưa có truyện nào ở đây</h3>
+            <p id="empty-desc" class="text-sm text-slate-500 mt-1 max-w-xs">Hãy bấm nút "+ Đăng truyện" để tải lên file Word hoặc nhập nội dung truyện yêu thích của bạn.</p>
+            <button onclick="openStoryModal()" class="mt-5 bg-miha-navy hover:bg-miha-navyHover text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all">
+              + Đăng truyện mới
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION BAR ==================== -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200/80 z-30 safe-bottom" id="mobile-nav">
+    <div class="grid grid-cols-4 h-16">
+      <button onclick="navigateTo('home')" data-nav="home" class="mobile-nav-item flex flex-col items-center justify-center gap-1 text-slate-400">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z"/>
+          <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z"/>
+        </svg>
+        <span class="text-[11px] font-semibold">Home</span>
+      </button>
+
+      <button onclick="navigateTo('library')" data-nav="library" class="mobile-nav-item flex flex-col items-center justify-center gap-1 text-slate-400">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.25 4.533A9.707 9.707 0 006 3a9.735 9.735 0 00-3.25.555.75.75 0 00-.5.707v14.25a.75.75 0 001 .707A8.237 8.237 0 016 18.75c1.995 0 3.823.707 5.25 1.886V4.533zM12.75 20.636A8.214 8.214 0 0118 18.75c.966 0 1.89.166 2.75.47a.75.75 0 001-.708V4.262a.75.75 0 00-.5-.707A9.735 9.735 0 0018 3a9.707 9.707 0 00-5.25 1.533v16.103z"/>
+        </svg>
+        <span class="text-[11px] font-semibold">Thư Viện</span>
+      </button>
+
+      <button onclick="navigateTo('reading')" data-nav="reading" class="mobile-nav-item flex flex-col items-center justify-center gap-1 text-slate-400">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5" fill="currentColor"/>
+          <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/>
+        </svg>
+        <span class="text-[11px] font-semibold">Đang đọc</span>
+      </button>
+
+      <button onclick="navigateTo('favorites')" data-nav="favorites" class="mobile-nav-item flex flex-col items-center justify-center gap-1 text-slate-400">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z"/>
+        </svg>
+        <span class="text-[11px] font-semibold">Yêu Thích</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== BOOK READER VIEW OVERLAY ==================== -->
+  <div id="reader-overlay" class="hidden fixed inset-0 z-50 flex flex-col reader-theme-light transition-colors duration-200">
+    <!-- Reader Top Bar -->
+    <div id="reader-header" class="h-14 sm:h-16 px-3 sm:px-6 border-b border-slate-200/70 flex items-center justify-between gap-2 shrink-0 bg-inherit">
+      <button onclick="closeReader()" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl hover:bg-black/5 transition-colors font-semibold text-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
+        </svg>
+        <span class="hidden sm:inline">Quay lại</span>
+      </button>
+
+      <!-- Reading Progress Pill -->
+      <div class="flex items-center gap-2 text-xs font-semibold opacity-75 truncate max-w-[40%]">
+        <span id="reader-progress-text">0%</span>
+        <div class="w-16 sm:w-24 h-1.5 bg-slate-300/60 rounded-full overflow-hidden">
+          <div id="reader-progress-bar" class="h-full bg-miha-navy rounded-full transition-all duration-150" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Reader Controls -->
+      <div class="flex items-center gap-1 sm:gap-1.5">
+        <!-- Font size -->
+        <button onclick="changeFontSize(-2)" title="Giảm cỡ chữ" class="px-2 py-1.5 rounded-lg hover:bg-black/5 text-xs sm:text-sm font-bold">A-</button>
+        <button onclick="changeFontSize(2)" title="Tăng cỡ chữ" class="px-2 py-1.5 rounded-lg hover:bg-black/5 text-xs sm:text-sm font-bold">A+</button>
+
+        <!-- Theme switcher -->
+        <button onclick="cycleReaderTheme()" title="Đổi màu nền đọc" class="p-2 rounded-lg hover:bg-black/5" id="reader-theme-btn">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+          </svg>
+        </button>
+
+        <!-- Favorite toggle -->
+        <button onclick="toggleCurrentBookFavorite()" title="Yêu thích" class="p-2 rounded-lg hover:bg-black/5" id="reader-fav-btn">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+          </svg>
+        </button>
+
+        <!-- Edit -->
+        <button onclick="editCurrentBook()" title="Chỉnh sửa truyện" class="p-2 rounded-lg hover:bg-black/5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
+          </svg>
+        </button>
+
+        <!-- Delete -->
+        <button onclick="openDeleteConfirm()" title="Xóa truyện" class="p-2 rounded-lg hover:bg-rose-500/10 text-rose-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Reader Scrollable Content -->
+    <div id="reader-scroll-area" class="flex-1 overflow-y-auto px-5 sm:px-8 py-8 sm:py-12" onscroll="handleReaderScroll()">
+      <article class="max-w-2xl mx-auto">
+        <div class="mb-8 text-center">
+          <span id="reader-category" class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-miha-navy/10 text-miha-navy mb-3">Danh mục</span>
+          <h1 id="reader-title" class="text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight">Tiêu đề truyện</h1>
+        </div>
+
+        <div id="reader-content" class="font-serif leading-relaxed space-y-5 text-[18px] break-words">
+          <!-- Story paragraphs -->
+        </div>
+
+        <!-- Bottom Reader Actions -->
+        <div class="mt-14 pt-6 border-t border-slate-300/40 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="markAsFinished()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+            </svg>
+            <span>Đánh dấu đã đọc xong</span>
+          </button>
+          <button onclick="closeReader()" class="px-4 py-2.5 rounded-xl bg-black/5 hover:bg-black/10 text-sm font-semibold transition-all">
+            Đóng trình đọc
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ==================== ADD / EDIT STORY MODAL ==================== -->
+  <div id="story-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-2xl rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <h2 id="modal-heading" class="text-lg font-bold text-slate-900">Đăng truyện / Thêm sách mới</h2>
+        <button onclick="closeStoryModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Form Body -->
+      <form id="story-form" onsubmit="handleStorySubmit(event)" class="p-6 overflow-y-auto space-y-5 flex-1">
+        <input type="hidden" id="story-id-input" />
+
+        <!-- Title & Category -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="story-title-input" class="block text-sm font-semibold text-slate-700 mb-1.5">Tiêu đề sách / truyện <span class="text-rose-500">*</span></label>
+            <input
+              type="text"
+              id="story-title-input"
+              required
+              placeholder="Ví dụ: Truyện Tấm Cám..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-miha-navy focus:ring-2 focus:ring-miha-navy/15 outline-none text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="story-category-input" class="block text-sm font-semibold text-slate-700 mb-1.5">Danh mục thư viện <span class="text-rose-500">*</span></label>
+            <select
+              id="story-category-input"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-miha-navy focus:ring-2 focus:ring-miha-navy/15 outline-none text-sm bg-white"
+            >
+              <option value="Chuyện cổ tích cho Hoa">Chuyện cổ tích cho Hoa</option>
+              <option value="Tìm hiểu khám phá">Tìm hiểu khám phá</option>
+              <option value="Khám phá văn học">Khám phá văn học</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Cover Image Upload & Word File Upload -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Cover Image -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Ảnh bìa (tùy chọn)</label>
+            <div class="flex items-center gap-3">
+              <div id="cover-preview-box" class="w-16 h-16 rounded-xl bg-miha-bg border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center text-slate-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer transition-colors">
+                  <span>Chọn ảnh bìa</span>
+                  <input type="file" id="cover-file-input" accept="image/*" class="hidden" onchange="handleCoverUpload(event)" />
+                </label>
+                <button type="button" id="remove-cover-btn" onclick="clearCoverImage()" class="hidden ml-1 text-xs text-rose-500 hover:underline">Xóa ảnh</button>
+                <p class="text-[11px] text-slate-400 mt-1">Tự động nén nhẹ để lưu nhanh</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Word (.docx) / .txt File Upload -->
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Tải lên file Word (.docx) / .txt</label>
+            <label class="flex items-center justify-center gap-2 w-full px-3.5 py-3 rounded-xl border-2 border-dashed border-miha-navy/30 hover:border-miha-navy bg-miha-bg/40 hover:bg-miha-bg/70 text-miha-navy text-xs sm:text-sm font-semibold cursor-pointer transition-all">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+              </svg>
+              <span id="word-upload-label" class="truncate">Chọn file .docx hoặc .txt</span>
+              <input type="file" id="word-file-input" accept=".docx,.txt" class="hidden" onchange="handleWordUpload(event)" />
+            </label>
+            <p class="text-[11px] text-slate-400 mt-1">Tự động trích xuất văn bản vào ô nội dung</p>
+          </div>
+        </div>
+
+        <!-- Story Content Textarea -->
+        <div>
+          <label for="story-content-input" class="block text-sm font-semibold text-slate-700 mb-1.5">Nội dung truyện / sách <span class="text-rose-500">*</span></label>
+          <textarea
+            id="story-content-input"
+            required
+            rows="9"
+            placeholder="Nhập, dán nội dung truyện vào đây hoặc tải lên file Word (.docx) ở trên..."
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-miha-navy focus:ring-2 focus:ring-miha-navy/15 outline-none text-sm leading-relaxed resize-y"
+          ></textarea>
+        </div>
+
+        <!-- Modal Footer Buttons -->
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeStoryModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors">
+            Hủy
+          </button>
+          <button type="submit" id="submit-story-btn" class="px-6 py-2.5 rounded-xl bg-miha-navy hover:bg-miha-navyHover text-white text-sm font-semibold shadow-sm transition-all">
+            Lưu vào thư viện
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== DELETE CONFIRMATION MODAL ==================== -->
+  <div id="delete-modal" class="hidden fixed inset-0 z-[60] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-6 shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900">Xóa truyện này?</h3>
+      <p class="text-sm text-slate-500 mt-1.5">Truyện sẽ bị xóa vĩnh viễn khỏi thư viện của bạn và không thể khôi phục.</p>
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <button onclick="closeDeleteConfirm()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Hủy</button>
+        <button onclick="confirmDeleteBook()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Xóa ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[70] bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg whitespace-nowrap">
+    Thông báo
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT (Firebase + UI Logic) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==================== STATE ====================
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let useCloud = false;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'miha-book-app';
+
+    let books = [];
+    let currentTab = 'home'; // 'home' | 'library' | 'reading' | 'favorites'
+    let currentCategory = 'all';
+    let searchQuery = '';
+    let activeBookId = null;
+    let uploadedCoverDataUrl = null;
+    let readerFontSize = 18;
+    let readerThemeIndex = 0; // 0: light, 1: sepia, 2: dark
+    const readerThemes = ['reader-theme-light', 'reader-theme-sepia', 'reader-theme-dark'];
+    let scrollSaveTimeout = null;
+
+    // ==================== SAMPLE BOOKS (8 classic titles matching mockup) ====================
+    const SAMPLE_BOOKS = [
+      {
+        id: 'sample-thuy-hu',
+        title: 'Thuỷ Hử',
+        category: 'Khám phá văn học',
+        coverTheme: { bg1: '#E2E8F0', bg2: '#94A3B8', accent: '#334155', icon: '⚔️' },
+        content: `Thuỷ Hử là một trong Tứ đại danh tác của văn học cổ điển Trung Hoa, do Thi Nại Am biên soạn. Tác phẩm kể về sự tụ nghĩa của 108 vị anh hùng Lương Sơn Bạc vào cuối thời Bắc Tống.\n\nGiữa thời buổi triều đình thối nát, tham quan lộng hành, những con người hào hiệp từ khắp bốn phương — từ võ tướng như Lâm Xung, Võ Tòng, Lỗ Trí Thâm đến những bậc trí giả như Tống Giang, Ngô Dụng — đã bị dồn vào bước đường cùng và cùng nhau tụ họp tại đầm Lương Sơn.\n\nDưới lá cờ "Thế thiên hành đạo", các anh hùng Lương Sơn Bạc kết nghĩa huynh đệ, trừng trị bọn tham quan ô lại và giúp đỡ dân lành. Câu chuyện không chỉ hấp dẫn bởi những trận đánh oai hùng mà còn khắc họa sâu sắc tính cách, lòng trung nghĩa và bi kịch của những con người khao khát công lý.`,
+        isFavorite: true,
+        isReading: false,
+        readingProgress: 0,
+        createdAt: Date.now() - 8000
+      },
+      {
+        id: 'sample-cay-cam-ngot',
+        title: 'Cây Cam Ngọt Của Tôi',
+        category: 'Khám phá văn học',
+        coverTheme: { bg1: '#F59E0B', bg2: '#B45309', accent: '#78350F', icon: '🍊' },
+        content: `Zezé là một cậu bé năm tuổi sống trong một gia đình nghèo đông con ở vùng ngoại ô Brazil. Thông minh, nhạy cảm và giàu trí tưởng tượng, cậu bé thường xuyên bày ra những trò nghịch ngợm khiến người lớn phải đau đầu, nhưng sâu thẳm bên trong lại là một trái tim khao khát được yêu thương.\n\nKhi gia đình chuyển đến ngôi nhà mới, Zezé kết bạn với một cây cam ngọt nhỏ bé sau vườn và đặt tên cho nó là Minguinho. Với Zezé, Minguinho biết nói chuyện, biết lắng nghe mọi tâm sự thầm kín và là nơi cậu tìm về mỗi khi bị tổn thương.\n\nRồi cậu gặp ông Bồ — một người đàn ông Bồ Đào Nha nhân hậu. Tình bạn kỳ diệu giữa cậu bé nghèo và ông lão đã sưởi ấm tuổi thơ của Zezé, dạy cho cậu biết thế nào là dịu dàng và nỗi đau trưởng thành khi phải học cách nói lời tạm biệt.`,
+        isFavorite: true,
+        isReading: true,
+        readingProgress: 35,
+        createdAt: Date.now() - 7000
+      },
+      {
+        id: 'sample-tam-cam',
+        title: 'Truyện Tấm Cám',
+        category: 'Chuyện cổ tích cho Hoa',
+        coverTheme: { bg1: '#F472B6', bg2: '#9333EA', accent: '#581C87', icon: '🌸' },
+        content: `Ngày xửa ngày xưa, có hai chị em cùng cha khác mẹ tên là Tấm và Cám. Mẹ Tấm mất sớm, sau đó cha cũng qua đời, Tấm phải ở với dì ghẻ là mẹ của Cám. Bà dì ghẻ rất cay nghiệt, bắt Tấm làm lụng vất vả suốt ngày còn Cám thì được nuông chiều.\n\nMột hôm, dì ghẻ bảo hai chị em ra đồng bắt tôm tép, hứa ai bắt được đầy giỏ sẽ thưởng cho một chiếc yếm đào. Tấm chăm chỉ bắt được đầy giỏ, còn Cám mải chơi nên chẳng bắt được gì. Cám lừa Tấm gội đầu rồi trút hết giỏ của Tấm sang giỏ mình chạy về trước.\n\nTấm ngồi khóc nức nở thì Bụt hiện lên. Bụt bảo Tấm nhìn vào giỏ xem còn gì không, thấy còn một con cá bống nhỏ. Tấm đem về thả xuống giếng nuôi, mỗi bữa đều dành cơm cho bống ăn. Từ đó, cuộc đời Tấm trải qua biết bao thử thách kỳ diệu cho đến ngày tìm lại được hạnh phúc xứng đáng.`,
+        isFavorite: false,
+        isReading: false,
+        readingProgress: 0,
+        createdAt: Date.now() - 6000
+      },
+      {
+        id: 'sample-son-tinh-thuy-tinh',
+        title: 'Truyện Sơn Tinh Và Thuỷ Tinh',
+        category: 'Chuyện cổ tích cho Hoa',
+        coverTheme: { bg1: '#38BDF8', bg2: '#0369A1', accent: '#0C4A6E', icon: '⛰️' },
+        content: `Vua Hùng thứ mười tám có một người con gái tên là Mỵ Nương, người đẹp như hoa, tính nết hiền dịu. Nhà vua muốn kén cho công chúa một người chồng thật xứng đáng.\n\nMột hôm, có hai chàng trai đến cầu hôn. Một người ở vùng núi Tản Viên tên là Sơn Tinh, có tài vẫy tay về phía đông, phía đông nổi cồn bãi; vẫy tay về phía tây, phía tây mọc lên từng dãy núi đồi. Người kia ở miền biển tên là Thuỷ Tinh, có tài gọi gió, hô mưa.\n\nVua Hùng bèn ra điều kiện: sáng mai ai đem lễ vật đến trước — gồm voi chín ngà, gà chín cựa, ngựa chín hồng mao — thì sẽ gả công chúa cho. Sáng sớm hôm sau, Sơn Tinh mang đầy đủ lễ vật đến trước và rước Mỵ Nương về núi. Thuỷ Tinh đến sau, nổi giận dâng nước đánh Sơn Tinh. Nước dâng lên bao nhiêu, Sơn Tinh lại hóa phép nâng đồi núi cao lên bấy nhiêu.`,
+        isFavorite: false,
+        isReading: false,
+        readingProgress: 0,
+        createdAt: Date.now() - 5000
+      },
+      {
+        id: 'sample-so-dua',
+        title: 'Sự Tích Sọ Dừa',
+        category: 'Chuyện cổ tích cho Hoa',
+        coverTheme: { bg1: '#4ADE80', bg2: '#15803D', accent: '#14532D', icon: '🥥' },
+        content: `Ngày xưa, có hai vợ chồng nghèo hiền lành đi ở cho nhà phú ông. Họ đã ngoài năm mươi tuổi mà chưa có con. Một hôm bà vợ vào rừng hái củi, khát nước quá bèn uống nước trong một cái sọ dừa bên gốc cây to. Về nhà bà có mang và sinh ra một đứa bé không chân không tay, tròn như quả dừa nên đặt tên là Sọ Dừa.\n\nTuy hình hài kỳ lạ nhưng Sọ Dừa rất thông minh và chăm chỉ. Lớn lên, cậu xin đi chăn bò cho phú ông. Con bò nào qua tay cậu chăn cũng béo tốt. Ba cô con gái phú ông thay phiên nhau đưa cơm cho Sọ Dừa; hai cô chị kiêu kỳ thường hắt hủi, chỉ có cô út hiền hậu luôn đối đãi tử tế.\n\nMột lần cô út phát hiện Sọ Dừa thực chất là một chàng trai khôi ngô tuấn tú. Hai người nên duyên vợ chồng, trải qua bao sóng gió cuối cùng vẫn đoàn tụ hạnh phúc.`,
+        isFavorite: false,
+        isReading: false,
+        readingProgress: 0,
+        createdAt: Date.now() - 4000
+      },
+      {
+        id: 'sample-ho-guom',
+        title: 'Sự Tích Hồ Gươm',
+        category: 'Tìm hiểu khám phá',
+        coverTheme: { bg1: '#60A5FA', bg2: '#1D4ED8', accent: '#1E3A8A', icon: '🐢' },
+        content: `Vào thời giặc Minh sang xâm lược nước ta, nghĩa quân Lam Sơn do Lê Lợi lãnh đạo buổi đầu gặp nhiều khó khăn. Đức Long Quân thấy vậy bèn quyết định cho nghĩa quân mượn thanh gươm thần để đánh đuổi quân xâm lược.\n\nMột người đánh cá tên là Lê Thận ở Thanh Hóa ba lần kéo lưới đều vớt được một lưỡi gươm sáng loáng. Sau này Lê Lợi đến thăm nhà Thận, thấy lưỡi gươm phát sáng, rồi tình cờ tìm được chuôi gươm nạm ngọc trên ngọn cây đa. Khi tra vào nhau, lưỡi và chuôi khớp vừa như in.\n\nNhờ có gươm thần, nghĩa quân Lam Sơn đánh đâu thắng đó, quét sạch bóng quân thù. Một năm sau khi lên ngôi vua, Lê Lợi dạo thuyền trên hồ Tả Vọng. Bỗng Rùa Vàng nổi lên xin lại gươm thần. Nhà vua rút gươm trao trả, Rùa Vàng ngậm gươm lặn xuống đáy hồ. Từ đó, hồ Tả Vọng mang tên là Hồ Gươm hay Hồ Hoàn Kiếm.`,
+        isFavorite: true,
+        isReading: false,
+        readingProgress: 0,
+        createdAt: Date.now() - 3000
+      },
+      {
+        id: 'sample-cay-khe',
+        title: 'Truyện Cây Khế',
+        category: 'Chuyện cổ tích cho Hoa',
+        coverTheme: { bg1: '#FACC15', bg2: '#CA8A04', accent: '#713F12', icon: '⭐' },
+        content: `Ngày xưa, có hai anh em nhà kia, cha mẹ mất sớm để lại một gia tài. Người anh tham lam chiếm hết nhà cửa ruộng vườn, chỉ chia cho người em một túp lều nhỏ và một cây khế ngọt trước sân.\n\nNgười em hiền lành chăm chỉ chăm sóc cây khế. Đến mùa, cây khế ra quả sai trĩu cành. Một hôm, có con chim phượng hoàng khổng lồ bay đến ăn khế. Người em buồn bã than thở thì chim đáp: "Ăn một quả, trả cục vàng, may túi ba gang, mang đi mà đựng."\n\nHôm sau chim đưa người em ra đảo lấy vàng, từ đó gia đình người em trở nên giàu có và hay giúp đỡ người nghèo. Người anh nghe tin liền đòi đổi gia tài lấy cây khế, nhưng vì lòng tham may túi mười hai gang nên cuối cùng bị rơi xuống biển.`,
+        isFavorite: false,
+        isReading: false,
+        readingProgress: 0,
+        createdAt: Date.now() - 2000
+      },
+      {
+        id: 'sample-trau-cau',
+        title: 'Sự Tích Trầu Cau',
+        category: 'Chuyện cổ tích cho Hoa',
+        coverTheme: { bg1: '#FB7185', bg2: '#BE123C', accent: '#881337', icon: '🌿' },
+        content: `Đời vua Hùng Vương, có hai anh em sinh đôi tên là Tân và Lang giống nhau như hai giọt nước, yêu thương nhau hết mực. Sau khi người anh lấy vợ, vì một sự hiểu lầm nhỏ mà người em tủi thân bỏ nhà ra đi.\n\nĐi mãi đến bờ sông sâu, người em kiệt sức gục xuống và hóa thành tảng đá trắng. Người anh đi tìm em, đến bên tảng đá thì đau buồn gục xuống hóa thành cây cau thẳng đứng. Người vợ đi tìm chồng, đến bên cây cau ôm lấy thân cây mà khóc rồi hóa thành dây trầu không quấn quýt lấy thân cau.\n\nKhi vua Hùng đi qua, nghe câu chuyện cảm động bèn hái lá trầu, quả cau nhai cùng một chút vôi từ tảng đá trắng, thấy vị cay nồng ấm áp và sắc đỏ thắm như tình nghĩa thủy chung. Từ đó, tục ăn trầu trở thành nét đẹp văn hóa truyền thống của người Việt.`,
+        isFavorite: false,
+        isReading: false,
+        readingProgress: 0,
+        createdAt: Date.now() - 1000
+      }
+    ];
+
+    // ==================== FIREBASE INITIALIZATION ====================
+    async function initApp() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          db = getFirestore(app);
+          auth = getAuth(app);
+
+          // Rule 3: Auth before queries
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+
+          useCloud = true;
+          updateSyncStatus('Đã đồng bộ đám mây', 'bg-emerald-500');
+          subscribeToBooks();
+        } else {
+          // Local fallback if opened standalone outside preview environment
+          useCloud = false;
+          books = [...SAMPLE_BOOKS];
+          updateSyncStatus('Chế độ cục bộ', 'bg-amber-400');
+          renderApp();
+        }
+      } catch (err) {
+        console.error('Lỗi khởi tạo Firebase:', err);
+        useCloud = false;
+        books = [...SAMPLE_BOOKS];
+        updateSyncStatus('Chế độ ngoại tuyến', 'bg-amber-400');
+        renderApp();
+      }
+    }
+
+    function updateSyncStatus(text, dotColor) {
+      const el = document.getElementById('sync-status-desktop');
+      if (el) {
+        el.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor} inline-block"></span><span>${text}</span>`;
+      }
+    }
+
+    function getBooksCollectionRef() {
+      // Rule 1: Strict private user path
+      return collection(db, 'artifacts', appId, 'users', currentUser.uid, 'books');
+    }
+
+    let seededOnce = false;
+    function subscribeToBooks() {
+      if (!currentUser || !db) return;
+      const colRef = getBooksCollectionRef();
+      // Rule 2: Simple collection query, sort/filter in JS
+      onSnapshot(colRef, async (snapshot) => {
+        if (snapshot.empty && !seededOnce) {
+          seededOnce = true;
+          // Pre-populate 8 sample stories on first load
+          for (const sample of SAMPLE_BOOKS) {
+            await setDoc(doc(colRef, sample.id), sample);
+          }
+          return;
+        }
+        books = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        books.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderApp();
+      }, (error) => {
+        console.error('Lỗi lắng nghe dữ liệu:', error);
+        showToast('Không thể tải dữ liệu thư viện');
+      });
+    }
+
+    // ==================== CRUD HELPERS ====================
+    async function saveBookRecord(bookData) {
+      if (useCloud && currentUser && db) {
+        const ref = doc(getBooksCollectionRef(), bookData.id);
+        await setDoc(ref, bookData, { merge: true });
+      } else {
+        const idx = books.findIndex(b => b.id === bookData.id);
+        if (idx >= 0) books[idx] = { ...books[idx], ...bookData };
+        else books.unshift(bookData);
+        renderApp();
+      }
+    }
+
+    async function updateBookFields(bookId, fields) {
+      if (useCloud && currentUser && db) {
+        const ref = doc(getBooksCollectionRef(), bookId);
+        await updateDoc(ref, fields);
+      } else {
+        const idx = books.findIndex(b => b.id === bookId);
+        if (idx >= 0) books[idx] = { ...books[idx], ...fields };
+        renderApp();
+      }
+    }
+
+    async function removeBookRecord(bookId) {
+      if (useCloud && currentUser && db) {
+        const ref = doc(getBooksCollectionRef(), bookId);
+        await deleteDoc(ref);
+      } else {
+        books = books.filter(b => b.id !== bookId);
+        renderApp();
+      }
+    }
+
+    // ==================== RENDERING ====================
+    function renderApp() {
+      document.getElementById('loading-grid').classList.add('hidden');
+      updateNavStyles();
+      updateSectionHeader();
+      renderBooksGrid();
+    }
+
+    function updateNavStyles() {
+      // Desktop nav
+      document.querySelectorAll('#desktop-nav .nav-item').forEach(btn => {
+        const active = btn.dataset.nav === currentTab;
+        btn.className = `nav-item w-full flex items-center gap-4 px-4 py-3 rounded-xl text-[15px] font-semibold transition-all ${
+          active
+            ? 'bg-miha-bg text-miha-navy'
+            : 'text-slate-700 hover:bg-slate-50 hover:text-miha-navy'
+        }`;
+      });
+
+      // Mobile nav
+      document.querySelectorAll('#mobile-nav .mobile-nav-item').forEach(btn => {
+        const active = btn.dataset.nav === currentTab;
+        btn.className = `mobile-nav-item flex flex-col items-center justify-center gap-1 transition-colors ${
+          active ? 'text-miha-navy' : 'text-slate-400'
+        }`;
+      });
+
+      // Library category pills
+      const filterBar = document.getElementById('library-filters');
+      if (currentTab === 'library') {
+        filterBar.classList.remove('hidden');
+        filterBar.classList.add('flex');
+        document.querySelectorAll('.cat-pill').forEach(pill => {
+          const active = pill.dataset.cat === currentCategory;
+          pill.className = `cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+            active
+              ? 'bg-miha-navy text-white shadow-sm'
+              : 'bg-miha-bg/80 text-slate-700 hover:bg-miha-bg'
+          }`;
+        });
+      } else {
+        filterBar.classList.add('hidden');
+        filterBar.classList.remove('flex');
+      }
+
+      // Show top intro card ONLY on Home tab
+      const introCard = document.getElementById('home-intro-card');
+      if (introCard) {
+        if (currentTab === 'home') {
+          introCard.classList.remove('hidden');
+        } else {
+          introCard.classList.add('hidden');
+        }
+      }
+    }
+
+    function updateSectionHeader() {
+      const titleEl = document.getElementById('section-title');
+      const subtitleEl = document.getElementById('section-subtitle');
+
+      if (searchQuery.trim()) {
+        titleEl.textContent = `Kết quả cho "${searchQuery.trim()}"`;
+        subtitleEl.textContent = 'Tìm kiếm trong toàn bộ thư viện của bạn';
+        subtitleEl.classList.remove('hidden');
+        return;
+      }
+
+      if (currentTab === 'home') {
+        titleEl.textContent = 'Recommended';
+        subtitleEl.classList.add('hidden');
+      } else if (currentTab === 'library') {
+        titleEl.textContent = currentCategory === 'all' ? 'Thư Viện' : currentCategory;
+        subtitleEl.textContent = 'Phân loại sách và truyện theo chủ đề';
+        subtitleEl.classList.remove('hidden');
+      } else if (currentTab === 'reading') {
+        titleEl.textContent = 'Đang đọc';
+        subtitleEl.textContent = 'Tiếp tục những câu chuyện còn dang dở';
+        subtitleEl.classList.remove('hidden');
+      } else if (currentTab === 'favorites') {
+        titleEl.textContent = 'Yêu Thích';
+        subtitleEl.textContent = 'Những cuốn sách và truyện bạn đã thả tim';
+        subtitleEl.classList.remove('hidden');
+      }
+    }
+
+    function getFilteredBooks() {
+      let list = [...books];
+
+      if (searchQuery.trim()) {
+        const q = searchQuery.trim().toLowerCase();
+        return list.filter(b =>
+          (b.title || '').toLowerCase().includes(q) ||
+          (b.category || '').toLowerCase().includes(q)
+        );
+      }
+
+      if (currentTab === 'library' && currentCategory !== 'all') {
+        list = list.filter(b => b.category === currentCategory);
+      } else if (currentTab === 'reading') {
+        list = list.filter(b => b.isReading);
+      } else if (currentTab === 'favorites') {
+        list = list.filter(b => b.isFavorite);
+      }
+
+      return list;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildCoverVisual(book) {
+      if (book.coverImage) {
+        return `<img src="${book.coverImage}" alt="${escapeHtml(book.title)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />`;
+      }
+
+      const theme = book.coverTheme || { bg1: '#93C5FD', bg2: '#2D3F6B', accent: '#1E293B', icon: '📖' };
+      return `
+        <div class="w-full h-full flex flex-col items-center justify-center p-4 text-center relative overflow-hidden transition-transform duration-300 group-hover:scale-105"
+             style="background: linear-gradient(135deg, ${theme.bg1} 0%, ${theme.bg2} 100%);">
+          <div class="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-white/15"></div>
+          <div class="absolute -bottom-8 -left-6 w-24 h-24 rounded-full bg-black/10"></div>
+          <span class="text-4xl sm:text-5xl drop-shadow-sm mb-2 relative z-10">${theme.icon || '📖'}</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-white/90 bg-black/20 px-2.5 py-0.5 rounded-full relative z-10 line-clamp-1 max-w-full">
+            ${escapeHtml(book.category || 'Truyện')}
+          </span>
+        </div>
+      `;
+    }
+
+    function renderBooksGrid() {
+      const grid = document.getElementById('books-grid');
+      const emptyState = document.getElementById('empty-state');
+      const countBadge = document.getElementById('book-count-badge');
+      const filtered = getFilteredBooks();
+
+      countBadge.textContent = `${filtered.length} truyện`;
+
+      if (filtered.length === 0) {
+        grid.classList.add('hidden');
+        grid.classList.remove('grid');
+        emptyState.classList.remove('hidden');
+        emptyState.classList.add('flex');
+
+        const emptyTitle = document.getElementById('empty-title');
+        const emptyDesc = document.getElementById('empty-desc');
+        if (searchQuery.trim()) {
+          emptyTitle.textContent = 'Không tìm thấy truyện phù hợp';
+          emptyDesc.textContent = 'Hãy thử tìm bằng từ khóa khác hoặc đăng thêm truyện mới vào thư viện.';
+        } else if (currentTab === 'reading') {
+          emptyTitle.textContent = 'Chưa có truyện nào đang đọc';
+          emptyDesc.textContent = 'Khi bạn mở đọc một cuốn truyện, truyện sẽ tự động xuất hiện tại đây.';
+        } else if (currentTab === 'favorites') {
+          emptyTitle.textContent = 'Danh sách yêu thích đang trống';
+          emptyDesc.textContent = 'Bấm biểu tượng trái tim trên cuốn truyện bạn thích để lưu vào mục này.';
+        } else {
+          emptyTitle.textContent = 'Chưa có truyện nào ở đây';
+          emptyDesc.textContent = 'Hãy bấm nút "+ Đăng truyện" để tải lên file Word hoặc nhập nội dung truyện yêu thích của bạn.';
+        }
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      emptyState.classList.remove('flex');
+      grid.classList.remove('hidden');
+      grid.classList.add('grid');
+
+      grid.innerHTML = filtered.map(book => {
+        const progressBadge = book.isReading && book.readingProgress > 0
+          ? `<div class="absolute bottom-2 left-2 right-2 bg-slate-900/70 backdrop-blur-xs rounded-lg px-2 py-1 flex items-center gap-1.5">
+               <div class="flex-1 h-1 bg-white/30 rounded-full overflow-hidden">
+                 <div class="h-full bg-emerald-400 rounded-full" style="width: ${Math.min(100, Math.round(book.readingProgress))}%"></div>
+               </div>
+               <span class="text-[10px] font-bold text-white">${Math.min(100, Math.round(book.readingProgress))}%</span>
+             </div>`
+          : '';
+
+        const favClass = book.isFavorite
+          ? 'text-rose-500 bg-white/95'
+          : 'text-slate-400 bg-white/80 hover:text-rose-500';
+
+        return `
+          <div onclick="openBook('${book.id}')" class="group bg-white rounded-2xl p-3 sm:p-3.5 shadow-card hover:shadow-cardHover border border-slate-100/90 cursor-pointer transition-all duration-200 hover:-translate-y-0.5 flex flex-col">
+            <div class="relative aspect-square rounded-xl overflow-hidden bg-miha-bg mb-3">
+              ${buildCoverVisual(book)}
+              <button
+                type="button"
+                onclick="toggleFavoriteCard(event, '${book.id}')"
+                title="${book.isFavorite ? 'Bỏ yêu thích' : 'Thêm vào yêu thích'}"
+                class="absolute top-2 right-2 w-8 h-8 rounded-full ${favClass} shadow-sm flex items-center justify-center transition-transform active:scale-90 z-10"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${book.isFavorite ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+                </svg>
+              </button>
+              ${progressBadge}
+            </div>
+            <h3 class="text-[13.5px] sm:text-[14.5px] font-bold text-miha-navy text-center leading-snug line-clamp-2 px-1 mt-auto mb-auto">
+              ${escapeHtml(book.title)}
+            </h3>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== NAVIGATION & SEARCH ====================
+    window.navigateTo = function(tab) {
+      currentTab = tab;
+      if (tab !== 'library') currentCategory = 'all';
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.setCategoryFilter = function(category) {
+      currentCategory = category;
+      renderApp();
+    };
+
+    window.handleSearch = function(val) {
+      searchQuery = val;
+      const dInput = document.getElementById('search-input-desktop');
+      const mInput = document.getElementById('search-input-mobile');
+      if (dInput && dInput.value !== val) dInput.value = val;
+      if (mInput && mInput.value !== val) mInput.value = val;
+
+      const hasText = val.trim().length > 0;
+      document.getElementById('clear-search-desktop')?.classList.toggle('hidden', !hasText);
+      document.getElementById('clear-search-mobile')?.classList.toggle('hidden', !hasText);
+      renderApp();
+    };
+
+    window.clearSearch = function() {
+      window.handleSearch('');
+    };
+
+    // ==================== FAVORITE ON CARD ====================
+    window.toggleFavoriteCard = async function(event, bookId) {
+      event.stopPropagation();
+      const book = books.find(b => b.id === bookId);
+      if (!book) return;
+      const nextFav = !book.isFavorite;
+      try {
+        await updateBookFields(bookId, { isFavorite: nextFav });
+        showToast(nextFav ? 'Đã thêm vào Yêu Thích' : 'Đã bỏ khỏi Yêu Thích');
+      } catch (err) {
+        console.error(err);
+        showToast('Không thể cập nhật trạng thái yêu thích');
+      }
+    };
+
+    // ==================== READER VIEW ====================
+    window.openBook = async function(bookId) {
+      const book = books.find(b => b.id === bookId);
+      if (!book) return;
+
+      activeBookId = bookId;
+      document.getElementById('reader-category').textContent = book.category || 'Truyện';
+      document.getElementById('reader-title').textContent = book.title || 'Không tiêu đề';
+
+      const contentContainer = document.getElementById('reader-content');
+      const paragraphs = (book.content || '')
+        .split(/\n+/)
+        .map(p => p.trim())
+        .filter(Boolean);
+
+      contentContainer.innerHTML = paragraphs.length
+        ? paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')
+        : '<p class="italic opacity-60">Truyện chưa có nội dung.</p>';
+      contentContainer.style.fontSize = `${readerFontSize}px`;
+
+      updateReaderFavIcon(book.isFavorite);
+      applyReaderTheme();
+
+      const overlay = document.getElementById('reader-overlay');
+      overlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      // Restore reading scroll position
+      const scrollArea = document.getElementById('reader-scroll-area');
+      requestAnimationFrame(() => {
+        const maxScroll = scrollArea.scrollHeight - scrollArea.clientHeight;
+        if (book.readingProgress > 0 && maxScroll > 0) {
+          scrollArea.scrollTop = (book.readingProgress / 100) * maxScroll;
+        } else {
+          scrollArea.scrollTop = 0;
+        }
+        updateProgressUI(book.readingProgress || 0);
+      });
+
+      // Automatically mark as currently reading
+      if (!book.isReading) {
+        try {
+          await updateBookFields(bookId, { isReading: true });
+        } catch (err) {
+          console.error(err);
+        }
+      }
+    };
+
+    window.closeReader = function() {
+      document.getElementById('reader-overlay').classList.add('hidden');
+      document.body.style.overflow = '';
+      activeBookId = null;
+    };
+
+    window.handleReaderScroll = function() {
+      if (!activeBookId) return;
+      const scrollArea = document.getElementById('reader-scroll-area');
+      const maxScroll = scrollArea.scrollHeight - scrollArea.clientHeight;
+      const percent = maxScroll > 0 ? Math.min(100, Math.max(0, Math.round((scrollArea.scrollTop / maxScroll) * 100))) : 100;
+      updateProgressUI(percent);
+
+      clearTimeout(scrollSaveTimeout);
+      scrollSaveTimeout = setTimeout(async () => {
+        if (!activeBookId) return;
+        try {
+          await updateBookFields(activeBookId, { isReading: true, readingProgress: percent });
+        } catch (err) {
+          console.error(err);
+        }
+      }, 600);
+    };
+
+    function updateProgressUI(percent) {
+      const p = Math.min(100, Math.max(0, Math.round(percent || 0)));
+      document.getElementById('reader-progress-text').textContent = `${p}%`;
+      document.getElementById('reader-progress-bar').style.width = `${p}%`;
+    }
+
+    window.changeFontSize = function(delta) {
+      readerFontSize = Math.min(28, Math.max(14, readerFontSize + delta));
+      document.getElementById('reader-content').style.fontSize = `${readerFontSize}px`;
+    };
+
+    window.cycleReaderTheme = function() {
+      readerThemeIndex = (readerThemeIndex + 1) % readerThemes.length;
+      applyReaderTheme();
+      const labels = ['Nền Sáng', 'Nền Giấy Kem', 'Nền Tối'];
+      showToast(labels[readerThemeIndex]);
+    };
+
+    function applyReaderTheme() {
+      const overlay = document.getElementById('reader-overlay');
+      readerThemes.forEach(t => overlay.classList.remove(t));
+      overlay.classList.add(readerThemes[readerThemeIndex]);
+    }
+
+    function updateReaderFavIcon(isFav) {
+      const btn = document.getElementById('reader-fav-btn');
+      if (!btn) return;
+      btn.classList.toggle('text-rose-500', !!isFav);
+      btn.innerHTML = `
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+        </svg>
+      `;
+    }
+
+    window.toggleCurrentBookFavorite = async function() {
+      if (!activeBookId) return;
+      const book = books.find(b => b.id === activeBookId);
+      if (!book) return;
+      const nextFav = !book.isFavorite;
+      updateReaderFavIcon(nextFav);
+      try {
+        await updateBookFields(activeBookId, { isFavorite: nextFav });
+        showToast(nextFav ? 'Đã thêm vào Yêu Thích' : 'Đã bỏ khỏi Yêu Thích');
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    window.markAsFinished = async function() {
+      if (!activeBookId) return;
+      try {
+        await updateBookFields(activeBookId, { isReading: false, readingProgress: 100 });
+        showToast('Đã đánh dấu đọc xong!');
+        window.closeReader();
+      } catch (err) {
+        console.error(err);
+        showToast('Không thể cập nhật trạng thái');
+      }
+    };
+
+    // ==================== ADD / EDIT STORY MODAL ====================
+    window.openStoryModal = function(editBookId = null) {
+      const modal = document.getElementById('story-modal');
+      const form = document.getElementById('story-form');
+      form.reset();
+      uploadedCoverDataUrl = null;
+      document.getElementById('word-upload-label').textContent = 'Chọn file .docx hoặc .txt';
+
+      if (editBookId) {
+        const book = books.find(b => b.id === editBookId);
+        if (book) {
+          document.getElementById('modal-heading').textContent = 'Chỉnh sửa truyện / sách';
+          document.getElementById('submit-story-btn').textContent = 'Lưu thay đổi';
+          document.getElementById('story-id-input').value = book.id;
+          document.getElementById('story-title-input').value = book.title || '';
+          document.getElementById('story-category-input').value = book.category || 'Chuyện cổ tích cho Hoa';
+          document.getElementById('story-content-input').value = book.content || '';
+          if (book.coverImage) {
+            uploadedCoverDataUrl = book.coverImage;
+            renderCoverPreview(book.coverImage);
+          } else {
+            resetCoverPreview();
+          }
+        }
+      } else {
+        document.getElementById('modal-heading').textContent = 'Đăng truyện / Thêm sách mới';
+        document.getElementById('submit-story-btn').textContent = 'Lưu vào thư viện';
+        document.getElementById('story-id-input').value = '';
+        resetCoverPreview();
+      }
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeStoryModal = function() {
+      document.getElementById('story-modal').classList.add('hidden');
+      if (!activeBookId) document.body.style.overflow = '';
+    };
+
+    window.editCurrentBook = function() {
+      if (!activeBookId) return;
+      const id = activeBookId;
+      window.closeReader();
+      window.openStoryModal(id);
+    };
+
+    function renderCoverPreview(dataUrl) {
+      const box = document.getElementById('cover-preview-box');
+      box.innerHTML = `<img src="${dataUrl}" alt="Ảnh bìa" class="w-full h-full object-cover" />`;
+      document.getElementById('remove-cover-btn').classList.remove('hidden');
+    }
+
+    function resetCoverPreview() {
+      const box = document.getElementById('cover-preview-box');
+      box.innerHTML = `
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+        </svg>
+      `;
+      document.getElementById('remove-cover-btn').classList.add('hidden');
+    }
+
+    window.clearCoverImage = function() {
+      uploadedCoverDataUrl = null;
+      document.getElementById('cover-file-input').value = '';
+      resetCoverPreview();
+    };
+
+    // Compress cover image via Canvas so it stores fast in Firestore
+    window.handleCoverUpload = function(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 480;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxDim) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else if (h >= w && h > maxDim) {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          uploadedCoverDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          renderCoverPreview(uploadedCoverDataUrl);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    // Extract text from .docx (Mammoth.js) or .txt
+    window.handleWordUpload = async function(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const labelEl = document.getElementById('word-upload-label');
+      const titleInput = document.getElementById('story-title-input');
+      const contentInput = document.getElementById('story-content-input');
+
+      labelEl.textContent = file.name;
+
+      // Auto-fill title from filename if empty
+      if (!titleInput.value.trim()) {
+        titleInput.value = file.name.replace(/\.(docx|txt)$/i, '');
+      }
+
+      try {
+        if (file.name.toLowerCase().endsWith('.docx')) {
+          if (typeof window.mammoth === 'undefined') {
+            showToast('Thư viện đọc file Word chưa sẵn sàng');
+            return;
+          }
+          const arrayBuffer = await file.arrayBuffer();
+          const result = await window.mammoth.extractRawText({ arrayBuffer });
+          contentInput.value = (result.value || '').trim();
+          showToast('Đã trích xuất nội dung từ file Word!');
+        } else {
+          const text = await file.text();
+          contentInput.value = text.trim();
+          showToast('Đã đọc nội dung từ file văn bản!');
+        }
+      } catch (err) {
+        console.error('Lỗi đọc file:', err);
+        showToast('Không thể đọc file này. Vui lòng thử file .docx khác.');
+      }
+    };
+
+    window.handleStorySubmit = async function(event) {
+      event.preventDefault();
+      const idInput = document.getElementById('story-id-input').value;
+      const title = document.getElementById('story-title-input').value.trim();
+      const category = document.getElementById('story-category-input').value;
+      const content = document.getElementById('story-content-input').value.trim();
+
+      if (!title || !content) {
+        showToast('Vui lòng nhập đầy đủ tiêu đề và nội dung');
+        return;
+      }
+
+      const submitBtn = document.getElementById('submit-story-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Đang lưu...';
+
+      try {
+        const existing = idInput ? books.find(b => b.id === idInput) : null;
+        const themes = [
+          { bg1: '#93C5FD', bg2: '#2D3F6B', accent: '#1E293B', icon: '📘' },
+          { bg1: '#F9A8D4', bg2: '#BE185D', accent: '#831843', icon: '🌷' },
+          { bg1: '#86EFAC', bg2: '#15803D', accent: '#14532D', icon: '🍀' },
+          { bg1: '#FCD34D', bg2: '#B45309', accent: '#78350F', icon: '✨' }
+        ];
+
+        const record = {
+          id: existing ? existing.id : `book-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          title,
+          category,
+          content,
+          coverImage: uploadedCoverDataUrl || null,
+          coverTheme: existing?.coverTheme || themes[Math.floor(Math.random() * themes.length)],
+          isFavorite: existing ? !!existing.isFavorite : false,
+          isReading: existing ? !!existing.isReading : false,
+          readingProgress: existing ? (existing.readingProgress || 0) : 0,
+          createdAt: existing ? (existing.createdAt || Date.now()) : Date.now()
+        };
+
+        await saveBookRecord(record);
+        window.closeStoryModal();
+        showToast(existing ? 'Đã cập nhật truyện!' : 'Đã thêm truyện vào thư viện!');
+      } catch (err) {
+        console.error('Lỗi lưu truyện:', err);
+        showToast('Có lỗi xảy ra khi lưu truyện');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Lưu vào thư viện';
+      }
+    };
+
+    // ==================== DELETE CONFIRMATION ====================
+    window.openDeleteConfirm = function() {
+      if (!activeBookId) return;
+      document.getElementById('delete-modal').classList.remove('hidden');
+    };
+
+    window.closeDeleteConfirm = function() {
+      document.getElementById('delete-modal').classList.add('hidden');
+    };
+
+    window.confirmDeleteBook = async function() {
+      if (!activeBookId) return;
+      const idToDelete = activeBookId;
+      try {
+        await removeBookRecord(idToDelete);
+        window.closeDeleteConfirm();
+        window.closeReader();
+        showToast('Đã xóa truyện khỏi thư viện');
+      } catch (err) {
+        console.error(err);
+        showToast('Không thể xóa truyện lúc này');
+      }
+    };
+
+    // ==================== TOAST NOTIFICATION ====================
+    let toastTimer = null;
+    window.showToast = function(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.remove('toast-enter');
+      void toast.offsetWidth;
+      toast.classList.add('toast-enter');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    };
+
+    // ==================== START APPLICATION ====================
+    initApp();
+  </script>
+</body>
+</html>
