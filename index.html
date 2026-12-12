@@ -723,33 +723,38 @@
     ];
 
     // ==================== FIREBASE INITIALIZATION ====================
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyD6mdOJeayYj5vVJR5Bu6ohV3qOwWk7WfQ",
+      authDomain: "miha-book.firebaseapp.com",
+      projectId: "miha-book",
+      storageBucket: "miha-book.firebasestorage.app",
+      messagingSenderId: "762958449648",
+      appId: "1:762958449648:web:7128a9b3312a0c46982b35",
+      measurementId: "G-03K4VK15P8"
+    };
+
     async function initApp() {
       try {
-        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-          const firebaseConfig = JSON.parse(__firebase_config);
-          const app = initializeApp(firebaseConfig);
-          db = getFirestore(app);
-          auth = getAuth(app);
+        const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+          ? JSON.parse(__firebase_config)
+          : DEFAULT_FIREBASE_CONFIG;
 
-          // Rule 3: Auth before queries
-          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            const cred = await signInWithCustomToken(auth, __initial_auth_token);
-            currentUser = cred.user;
-          } else {
-            const cred = await signInAnonymously(auth);
-            currentUser = cred.user;
-          }
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
 
-          useCloud = true;
-          updateSyncStatus('Đã đồng bộ đám mây', 'bg-emerald-500');
-          subscribeToBooks();
+        // Rule 3: Auth before queries
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
         } else {
-          // Local fallback if opened standalone outside preview environment
-          useCloud = false;
-          books = [...SAMPLE_BOOKS];
-          updateSyncStatus('Chế độ cục bộ', 'bg-amber-400');
-          renderApp();
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
         }
+
+        useCloud = true;
+        updateSyncStatus('Đã đồng bộ đám mây', 'bg-emerald-500');
+        subscribeToBooks();
       } catch (err) {
         console.error('Lỗi khởi tạo Firebase:', err);
         useCloud = false;
@@ -767,8 +772,8 @@
     }
 
     function getBooksCollectionRef() {
-      // Rule 1: Strict private user path
-      return collection(db, 'artifacts', appId, 'users', currentUser.uid, 'books');
+      // Rule 1: Shared public path so stories sync seamlessly across PC & iPhone
+      return collection(db, 'artifacts', appId, 'public', 'data', 'books');
     }
 
     let seededOnce = false;
